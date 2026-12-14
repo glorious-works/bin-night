@@ -163,10 +163,30 @@ h1{font-size:clamp(52px,13.8vw,96px);margin:14px 0 15px;line-height:1}h1 br{disp
 
 
 [hidden]{display:none!important}
-#start{background:var(--yellow);color:var(--ink);font-weight:600;padding:12px 20px;margin-top:18px}
-#start:hover{background:var(--paper)}
+
+
 #about{margin-top:26px;line-height:1.5;max-width:70ch}
 #about a{white-space:nowrap}
 #settings select{min-height:44px}
 #settings option{background:var(--paper)}
-@media(max-width:740px){#start{margin-top:14px}#about{font-size:16px}}
+@media(max-width:740px){#about{font-size:16px}}
+
+#start{width:min(100%,390px);margin-top:10px}
+.lookup label{display:block;font-weight:600;margin:0 0 7px}
+.lookup>div{display:flex;gap:6px}
+.lookup input,.lookup button{border:0;color:var(--ink);padding:12px;font:600 17px Barlow,sans-serif}
+.lookup input{width:0;flex:1;background:var(--paper);text-transform:uppercase}
+.lookup button{background:var(--yellow)}
+.lookup button:hover{background:white}
+.lookup small{display:block;line-height:1.35;margin:10px 0;max-width:36ch;font-size:15px}
+#manual,#options button:not(.primary){text-decoration:underline;text-underline-offset:4px;min-height:44px}
+#manual{font-weight:600}
+#newSearch{margin-top:22px}
+#newSearch input{border:1px solid}
+#choices{max-height:42dvh;overflow:auto;overscroll-behavior:contain}
+#choices button,#options button{display:block;width:100%;text-align:left;padding:12px 4px}
+#choices button{border-top:1px solid #142a7a44;min-height:48px}
+#choices button:hover,#choices button:focus-visible{background:var(--yellow);outline-offset:-3px}
+#options{margin-top:16px}
+#options .primary{text-align:center}
+@media(max-width:380px){dialog{padding:18px}.lookup button{padding:10px 8px;font-size:16px}}

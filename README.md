@@ -2,20 +2,28 @@
 
 [Open Bin Night](https://glorious.works/bin-night/) · [How it works](https://glorious.works/try/bin-night/)
 
-For households with alternating rubbish and recycling rounds. Set a weekday and the service for the named week. Only the browser stores your pattern. There is no address lookup. The print view uses the same schedule as the street.
+For households with alternating rubbish and recycling rounds. Enter a postcode and choose an address, or set the round manually. The browser stores only the weekday, recycling reference date and garden pattern. Existing saved rounds still work. The print view uses the same schedule as the street.
 
 ## Running locally
 
-Use Python 3.11 or newer with curl and Node.js 22 or newer for the tests. From the repository root run the following commands.
+Use PHP 8.4 with cURL and DOM for the lookup. Use Python 3.11 or newer with curl and Node.js 22 or newer for the tests. From the repository root run the following commands.
 
 ```sh
 python3 -m pip install --target scripts/bin-night/vendor -r requirements.txt
 python3 scripts/bin-night/update.py static/bin-night/dates.json
 node --test tests/*.mjs
-python3 -m http.server 8080 --directory static
+php -S 127.0.0.1:8080 -t static
 ```
 
-Open http://localhost:8080/bin-night/. The generated dates file is intentionally untracked.
+Open http://127.0.0.1:8080/bin-night/. The generated dates file is intentionally untracked.
+
+## Address lookup in 1.1
+
+The same-origin PHP endpoint accepts JSON POSTs with either a postcode or a property identifier. It queries the council only during setup. It returns address choices or service dates with no-store headers. Keep request bodies out of hosting logs and never include real household details in fixtures. The rate limiter uses a fixed table of anonymous counters in temporary storage. Check that the host supplies the visitor IP and allows writing there.
+
+The browser converts shifted collection dates to normal weeks using dates.json. Unknown services, mismatched schedules and missing evidence leave any existing round untouched. Choose manual setup to override a garden subscription or an outdated round. If lookup fails, the saved pattern, illustration and print calendar still work.
+
+The council could withdraw access in future. Saved rounds and manual setup will still work. The static Python development server supports manual mode only.
 
 ## How updates work
 

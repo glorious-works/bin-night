@@ -26,12 +26,18 @@ async function refresh(){
   }
  }
 }
+function collectionDate(base){
+ const christmas=revised.get(iso(base))
+ if(christmas)return Date.parse(christmas)
+ const monday=base-(new Date(base).getUTCDay()-1)*day
+ return holidays.some(h=>Date.parse(h)<=base&&Date.parse(h)>=monday)?base+day:base
+}
 function collection(base){
  const p=pattern
  const recycle=(base-p.anchor)%(14*day)===0
  const christmas=revised.get(iso(base))
- const late=!christmas&&holidays.some(h=>Date.parse(h)<=base&&Date.parse(h)>=base-(new Date(base).getUTCDay()-1)*day)
- const date=christmas?Date.parse(christmas):base+(late?day:0)
+ const date=collectionDate(base)
+ const late=!christmas&&date!==base
  const shift=(date-base)/day
  const flag=shift?['','One day','Two days','Three days','Four days'][shift]+' later':''
  const scheduled=p.garden==='both'||p.garden===(recycle?'recycling':'rubbish')
@@ -64,15 +70,20 @@ function render(now=new Date()){
  $('results').hidden=!pattern
  $('start').hidden=!!pattern
  if(!pattern){
-  $('round').textContent='Set my round'
+  if(!$('homeSearch').firstChild){
+   $('homeSearch').append($('search').content.cloneNode(true))
+   bindSearch()
+  }
+  $('round').textContent='Find my round'
   $('answer').innerHTML='Which bins <br>tonight<span>?</span>'
-  $('next').textContent='Choose your usual collection day and week.'
-  $('what').textContent='No address needed.'
+  $('next').textContent=''
+  $('what').textContent=''
   $('warning').textContent=''
   $('kerb').innerHTML=''
   $('year').innerHTML=''
   return
  }
+ $('homeSearch').replaceChildren()
  const weekday=pattern.weekday
  list=Array.from({length:60},(_,i)=>collection(monday+(weekday+(i-1)*7)*day)).filter(c=>c.date>today||(c.date===today&&fields.hour<12))
  const c=list[0],n=(c.date-today)/day
@@ -105,10 +116,14 @@ $('dates').onclick=e=>{
 }
 function save(value){
  pattern=value;offset=0
- try{localStorage.setItem('bin-night-local-v1',JSON.stringify(pattern))}catch{}
- $('modal').close();render()
+ try{
+  if(pattern)localStorage.setItem('bin-night-local-v1',JSON.stringify(pattern))
+  else localStorage.removeItem('bin-night-local-v1')
+ }catch{}
+ $('modal').close();clearLookup();render()
 }
-$('edit').onclick=()=>{
+function manual(){
+ pending?.abort();pending=null
  const anchor=pattern?.anchor
  show('Your collection round',`<p>For homes in St Albans and District. Use your normal week before any holiday changes. <a href="https://www.stalbans.gov.uk/rubbish-collections" target="_blank" rel="noopener">Check your round ↗</a></p>
  <form id=settings><label>Usual collection day<select id=weekday required><option value="">Choose a weekday</option>${weekdays.map((w,i)=>'<option value="'+i+'">'+w+'</option>').join('')}</select></label>
@@ -121,7 +136,18 @@ $('edit').onclick=()=>{
  if($('reset'))$('reset').onclick=()=>save(null)
 }
 window.onbeforeprint=almanac;$('print').onclick=()=>window.print()
-$('start').onclick=()=>$('edit').click()
+$('manual').onclick=manual
+$('modal').addEventListener('close',()=>{if(!$('modal').open)clearLookup()})
+$('edit').onclick=()=>{
+ if(!pattern)return startSearch()
+ show('Your collection round',`<div id=options>
+ <button class=primary id=change>Change my address</button>
+ <button id=adjust>Set my round manually</button>
+ <button id=reset>Forget my round</button></div>`)
+ $('change').onclick=startSearch
+ $('adjust').onclick=manual
+ $('reset').onclick=()=>save(null)
+}
 $('edit').disabled=true
 refresh().then(()=>{$('edit').disabled=!seasons.length})
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&seasons.length)render()})

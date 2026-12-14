@@ -1,14 +1,20 @@
 <!doctype html><html lang=en-GB><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Bin Night, St Albans and District</title><link rel=icon href="data:,">
-<meta name="description" content="Which bins go out tonight in St Albans and District? Set your usual round, check Christmas changes and print your collection calendar.">
+<meta name="description" content="Which bins go out tonight in St Albans and District? Find your round by postcode, check Christmas changes and print your collection calendar.">
 <link rel="canonical" href="https://glorious.works/bin-night/">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=1.1">
 <header class=wrap><div class="inline identity"><div class=brand>Bin Night<span class=dot>.</span></div><div class=area>St Albans and District</div></div>
 <button id=edit class=inline><svg width=19 height=22 viewBox="0 0 20 24" fill=none stroke=currentColor stroke-width="1.8"><path d="M10 22Q2 14 2 10a8 8 0 1 1 16 0Q18 14 10 22Z"/><circle cx=10 cy=10 r="3"/></svg><span id=round></span>⌄</button></header>
 <svg id="woodLibrary" width="0" height="0" style="position:absolute;visibility:visible;width:0;height:0" aria-hidden="true"><defs id="printDefs"><image id="wood-recycling" width="1536" height="1024" href="recycling.webp"/><image id="wood-rubbish" width="1536" height="1024" href="rubbish.webp"/><image id="wood-garden" width="1536" height="1024" href="garden.webp"/></defs></svg>
 <main>
 <div class=hero><div class=dawnSky></div><div class=daySky></div><div class=art><div class=dawnPrint></div><svg viewBox="0 0 100 100" aria-hidden=true><clipPath id=disc><circle cx=50 cy=50 r="49"/></clipPath><g clip-path="url(#disc)"><image href="moon.jpg" x="-2.3" y="-2.3" width="104.6" height="104.6"/><path id=shadow fill="#03184c" fill-opacity=".86"/></g></svg><svg id="kerb" viewBox="0 0 1536 1024" aria-hidden="true"></svg></div>
 <div class="wrap copy" aria-live=polite><div class=skyRow><div id=today class=kicker></div>
-<label class=lightPicker><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 18h18M6 22h12M12 3v3M3.5 6.5l2 2M20.5 6.5l-2 2M1 14h2M21 14h2M7 15a5 5 0 1 1 10 0"/></svg><span id=lightName>Auto</span><select id=light aria-label="Street lighting preview" autocomplete=off><option value=auto>Auto</option><option value=dawn>Dawn</option><option value=day>Daylight</option><option value=dusk>Dusk</option><option value=night>Night</option></select></label></div><h1 id=answer>Bin Night<span>.</span></h1><p id=next></p><p id=what></p><p id=warning></p><button id=start hidden>Set my round →</button><noscript>Turn on JavaScript to work out your collection dates.</noscript></div></div>
+<label class=lightPicker><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 18h18M6 22h12M12 3v3M3.5 6.5l2 2M20.5 6.5l-2 2M1 14h2M21 14h2M7 15a5 5 0 1 1 10 0"/></svg><span id=lightName>Auto</span><select id=light aria-label="Street lighting preview" autocomplete=off><option value=auto>Auto</option><option value=dawn>Dawn</option><option value=day>Daylight</option><option value=dusk>Dusk</option><option value=night>Night</option></select></label></div><h1 id=answer>Bin Night<span>.</span></h1><p id=next></p><p id=what></p><p id=warning></p><template id=search>
+<form class=lookup autocomplete=off>
+<label for=postcode>Your postcode</label>
+<div><input id=postcode type=text autocomplete=off autocapitalize=characters spellcheck=false maxlength=10 required><button>Find my address</button></div>
+<small>We check with the council and save only your round in this browser.</small>
+</form></template>
+<div id=start hidden><div id=homeSearch></div><button id=manual>I already know my round</button></div><noscript>Turn on JavaScript to work out your collection dates.</noscript></div></div>
 <div class=wrap id=results hidden><div class=row><h2 id=heading>Next collections</h2><div class=inline><button id=print class=inline aria-label="Print year"><svg width=21 height=21 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width="1.7"><path d="M6 8V2h12v6M6 17H2V8h20v9h-4M6 14h12v8H6zM17 11h2"/></svg><span>Print year</span></button><nav><button id=prev aria-label="Previous five collections">←</button><button id=more aria-label="Next five collections">→</button></nav></div></div>
 <div id=dates></div><div class=meta><span id=source></span><a id=council href="https://www.stalbans.gov.uk/about-my-bins">Check with the council ↗</a></div></div><div class=wrap><p id=about>For homes in St Albans and District with alternating fortnightly collections. Your round stays in this browser. <a href="/try/bin-night/">How it works ↗</a></p></div></main>
 <footer class=wrap><a href="https://glorious.works/">Glorious Works<span class=dot>.</span></a><small>Moon photograph by NASA's Scientific Visualization Studio (visualizer: Ernie Wright, USRA)</small><a href="https://glorious.works/colophon/">Made with AI: colophon</a></footer>
@@ -17,6 +23,7 @@
 <script src="astro.js"></script>
 <script src="kerb.js"></script>
 <script src="print.js"></script>
-<script src="app.js"></script>
+<script src="lookup.js?v=1.1"></script>
+<script src="app.js?v=1.1"></script>
 <script src="light.js"></script>
 </html>
