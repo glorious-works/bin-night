@@ -8,12 +8,23 @@ const contours={
 document.getElementById('printDefs').insertAdjacentHTML('beforeend',Object.entries(contours).map(([name,path])=>
  `<clipPath id="edge-${name}"><path d="${path}"/></clipPath>`).join(''))
 
+// Each bin's picture downloads the first time the kerb or the printed year shows it.
+function wood(name){
+ const image=document.getElementById('wood-'+name)
+ if(!image.ready){
+  image.ready=new Promise(done=>{image.onload=image.onerror=done})
+  image.setAttribute('href',name+(matchMedia('(max-width:740px)').matches?'-1152':'')+'.webp')
+ }
+ return image.ready
+}
 function printBin(name){
  return `<use href="#wood-${name}" clip-path="url(#edge-${name})"/>`
 }
 function kerb(c){
  if(!c)return ''
  const kind=c.recycle?'recycling':'rubbish'
+ wood(kind)
+ if(c.garden)wood('garden')
  const garden=c.garden?`<g transform="translate(${c.recycle? -85:-68} 74) scale(.89)">
  <path fill="#061335" opacity=".8" d="M463 891L315 888 395 903 535 917Z"/>
  ${printBin("garden")}</g>`:''

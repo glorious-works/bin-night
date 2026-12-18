@@ -1,5 +1,6 @@
 function almanac(){
  if(!pattern)return
+ wood('recycling')
  const m=new Date(list[0].date)
  m.setUTCDate(1)
  const monthName=d=>d.toLocaleDateString('en-GB',{month:'long',timeZone:'UTC'})

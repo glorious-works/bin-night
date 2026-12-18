@@ -135,7 +135,8 @@ function manual(){
  $('settings').onsubmit=e=>{e.preventDefault();const weekday=+$('weekday').value;save({weekday,anchor:monday+day*(weekday+7*($('kind').selectedIndex-1)),garden:$('garden').value})}
  if($('reset'))$('reset').onclick=()=>save(null)
 }
-window.onbeforeprint=almanac;$('print').onclick=()=>window.print()
+// Give the cover picture up to two seconds to arrive before the print dialog opens.
+window.onbeforeprint=almanac;$('print').onclick=()=>Promise.race([wood('recycling'),new Promise(done=>setTimeout(done,2000))]).then(()=>window.print())
 $('manual').onclick=manual
 $('modal').addEventListener('close',()=>{if(!$('modal').open)clearLookup()})
 $('edit').onclick=()=>{
@@ -149,7 +150,10 @@ $('edit').onclick=()=>{
  $('reset').onclick=()=>save(null)
 }
 $('edit').disabled=true
-refresh().then(()=>{$('edit').disabled=!seasons.length})
+// Show the page once the answer is drawn, or after five seconds if the dates are slow to arrive.
+const reveal=()=>document.documentElement.classList.add('ready')
+setTimeout(reveal,5000)
+refresh().then(()=>{reveal();$('edit').disabled=!seasons.length})
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&seasons.length)render()})
 let lastHour=Math.floor(Date.now()/3600000)
 setInterval(()=>{

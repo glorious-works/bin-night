@@ -19,6 +19,9 @@ function updateLight(now=new Date()){
  scene.style.setProperty('--glow',rising?0:glow)
  scene.style.setProperty('--dawn',rising?glow:0)
  scene.style.setProperty('--moon',1-smooth((alt+9)/6))
+ // Full daylight covers the dusk and dawn scenes, so they wait until the light fades.
+ if(daylight>0)scene.classList.add('day')
+ if(glow>0&&daylight<1)scene.classList.add(rising?'dawn':'dusk')
  $('lightName').textContent=$('light').selectedOptions[0].text
 }
 $('light').onchange=()=>{render();updateLight()}

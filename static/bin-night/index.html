@@ -1,10 +1,10 @@
 <!doctype html><html lang=en-GB><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Bin Night, St Albans and District</title><link rel=icon href="data:,">
 <meta name="description" content="Which bins go out tonight in St Albans and District? Find your round by postcode, check Christmas changes and print your collection calendar.">
 <link rel="canonical" href="https://glorious.works/bin-night/">
-<link rel="stylesheet" href="style.css?v=1.1">
+<link rel="stylesheet" href="style.css?v=1.2">
 <header class=wrap><div class="inline identity"><div class=brand>Bin Night<span class=dot>.</span></div><div class=area>St Albans and District</div></div>
 <button id=edit class=inline><svg width=19 height=22 viewBox="0 0 20 24" fill=none stroke=currentColor stroke-width="1.8"><path d="M10 22Q2 14 2 10a8 8 0 1 1 16 0Q18 14 10 22Z"/><circle cx=10 cy=10 r="3"/></svg><span id=round></span>⌄</button></header>
-<svg id="woodLibrary" width="0" height="0" style="position:absolute;visibility:visible;width:0;height:0" aria-hidden="true"><defs id="printDefs"><image id="wood-recycling" width="1536" height="1024" href="recycling.webp"/><image id="wood-rubbish" width="1536" height="1024" href="rubbish.webp"/><image id="wood-garden" width="1536" height="1024" href="garden.webp"/></defs></svg>
+<svg id="woodLibrary" width="0" height="0" style="position:absolute;visibility:visible;width:0;height:0" aria-hidden="true"><defs id="printDefs"><image id="wood-recycling" width="1536" height="1024"/><image id="wood-rubbish" width="1536" height="1024"/><image id="wood-garden" width="1536" height="1024"/></defs></svg>
 <main>
 <div class=hero><div class=dawnSky></div><div class=daySky></div><div class=art><div class=dawnPrint></div><svg viewBox="0 0 100 100" aria-hidden=true><clipPath id=disc><circle cx=50 cy=50 r="49"/></clipPath><g clip-path="url(#disc)"><image href="moon.jpg" x="-2.3" y="-2.3" width="104.6" height="104.6"/><path id=shadow fill="#03184c" fill-opacity=".86"/></g></svg><svg id="kerb" viewBox="0 0 1536 1024" aria-hidden="true"></svg></div>
 <div class="wrap copy" aria-live=polite><div class=skyRow><div id=today class=kicker></div>
@@ -21,9 +21,9 @@
 <dialog id=modal aria-labelledby=title><div class=inline><h2 id=title></h2><button class=close aria-label=Close>✕</button></div><div id=content></div></dialog>
 <div id=year></div>
 <script src="astro.js"></script>
-<script src="kerb.js"></script>
-<script src="print.js"></script>
+<script src="kerb.js?v=1.2"></script>
+<script src="print.js?v=1.2"></script>
 <script src="lookup.js?v=1.1"></script>
-<script src="app.js?v=1.1"></script>
-<script src="light.js"></script>
+<script src="app.js?v=1.2"></script>
+<script src="light.js?v=1.2"></script>
 </html>
