@@ -150,10 +150,11 @@ $('edit').onclick=()=>{
  $('reset').onclick=()=>save(null)
 }
 $('edit').disabled=true
-// Show the page once the answer is drawn, or after five seconds if the dates are slow to arrive.
+// Show the page once the answer is drawn in its own fonts, or after five seconds if either is slow to arrive.
 const reveal=()=>document.documentElement.classList.add('ready')
 setTimeout(reveal,5000)
-refresh().then(()=>{reveal();$('edit').disabled=!seasons.length})
+const fonts=Promise.allSettled([...document.fonts].map(font=>font.load()))
+refresh().then(()=>{$('edit').disabled=!seasons.length;return fonts}).then(reveal)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&seasons.length)render()})
 let lastHour=Math.floor(Date.now()/3600000)
 setInterval(()=>{
